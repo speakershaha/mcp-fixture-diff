@@ -1,0 +1,20 @@
+[
+  {
+    "name": "query_metrics",
+    "arguments": {
+      "metric": "latency"
+    }
+  },
+  {
+    "name": "query_metrics",
+    "arguments": {
+      "metric": "unknown"
+    }
+  },
+  {
+    "name": "search_inventory",
+    "arguments": {
+      "query": "parts"
+    }
+  }
+]

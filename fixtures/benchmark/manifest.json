@@ -1,0 +1,129 @@
+[
+  {
+    "id": "optional-fields",
+    "split": "dev",
+    "expected": "compatible",
+    "baseline": "../baseline.jsonl",
+    "candidate": "optional-fields.jsonl"
+  },
+  {
+    "id": "volatile-values",
+    "split": "dev",
+    "expected": "compatible",
+    "baseline": "../baseline.jsonl",
+    "candidate": "volatile-values.jsonl"
+  },
+  {
+    "id": "tool-deleted",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "tool-deleted.jsonl"
+  },
+  {
+    "id": "required-added",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "required-added.jsonl"
+  },
+  {
+    "id": "enum-narrowed",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "enum-narrowed.jsonl"
+  },
+  {
+    "id": "type-changed",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "type-changed.jsonl"
+  },
+  {
+    "id": "latency-scale",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "latency-scale.jsonl",
+    "rules": "rules.json"
+  },
+  {
+    "id": "truncation",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "truncation.jsonl"
+  },
+  {
+    "id": "silent-tool-error",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "silent-tool-error.jsonl"
+  },
+  {
+    "id": "rpc-error-channel",
+    "split": "dev",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "rpc-error-channel.jsonl"
+  },
+  {
+    "id": "one-of",
+    "split": "dev",
+    "expected": "indeterminate",
+    "baseline": "../baseline.jsonl",
+    "candidate": "one-of.jsonl"
+  },
+  {
+    "id": "missing-page",
+    "split": "dev",
+    "expected": "protocol",
+    "baseline": "../baseline.jsonl",
+    "candidate": "missing-page.jsonl"
+  },
+  {
+    "id": "enum-expanded",
+    "split": "holdout",
+    "expected": "compatible",
+    "baseline": "../baseline.jsonl",
+    "candidate": "enum-expanded.jsonl"
+  },
+  {
+    "id": "sort-drift",
+    "split": "holdout",
+    "expected": "breaking",
+    "baseline": "../baseline.jsonl",
+    "candidate": "sort-drift.jsonl"
+  },
+  {
+    "id": "wrong-version",
+    "split": "holdout",
+    "expected": "protocol",
+    "baseline": "../baseline.jsonl",
+    "candidate": "wrong-version.jsonl"
+  },
+  {
+    "id": "wrong-id",
+    "split": "holdout",
+    "expected": "protocol",
+    "baseline": "../baseline.jsonl",
+    "candidate": "wrong-id.jsonl"
+  },
+  {
+    "id": "all-of",
+    "split": "holdout",
+    "expected": "indeterminate",
+    "baseline": "../baseline.jsonl",
+    "candidate": "all-of.jsonl"
+  },
+  {
+    "id": "regex-drift",
+    "split": "holdout",
+    "expected": "indeterminate",
+    "baseline": "../baseline.jsonl",
+    "candidate": "regex-drift.jsonl"
+  }
+]

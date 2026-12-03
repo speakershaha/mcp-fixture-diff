@@ -1,0 +1,14 @@
+{"format":1,"protocolVersion":"2025-11-25","source":"demo-v2"}
+{"direction":"client","message":{"id":1,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"mcp-fixture-diff","version":"0.2.0"},"protocolVersion":"2025-11-25"}}}
+{"direction":"server","message":{"id":1,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-11-25","serverInfo":{"name":"fixture-demo","version":"2"}}}}
+{"direction":"client","message":{"jsonrpc":"2.0","method":"notifications/initialized"}}
+{"direction":"client","message":{"id":2,"jsonrpc":"2.0","method":"tools/list","params":{}}}
+{"direction":"server","message":{"id":2,"jsonrpc":"2.0","result":{"nextCursor":"inventory-page","tools":[{"inputSchema":{"additionalProperties":false,"properties":{"host":{"type":"string"},"metric":{"enum":["latency"],"type":"string"}},"required":["metric"],"type":"object"},"name":"query_metrics","outputSchema":{"properties":{"items":{"type":"array"},"latency":{"type":"number"},"unit":{"type":"string"}},"type":"object"}}]}}}
+{"direction":"client","message":{"id":3,"jsonrpc":"2.0","method":"tools/list","params":{"cursor":"inventory-page"}}}
+{"direction":"server","message":{"id":3,"jsonrpc":"2.0","result":{"tools":[{"inputSchema":{"additionalProperties":false,"properties":{"query":{"type":"string"},"region":{"type":"string"}},"required":["query","region"],"type":"object"},"name":"search_inventory"}]}}}
+{"direction":"client","message":{"id":4,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"metric":"latency"},"name":"query_metrics"}}}
+{"direction":"server","message":{"id":4,"jsonrpc":"2.0","result":{"content":[{"text":"{\"cache_hit\": true, \"latency\": 0.25, \"unit\": \"ms\"}","type":"text"}],"structuredContent":{"cache_hit":true,"latency":0.25,"unit":"ms"}}}}
+{"direction":"client","message":{"id":5,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"metric":"unknown"},"name":"query_metrics"}}}
+{"direction":"server","message":{"id":5,"jsonrpc":"2.0","result":{"content":[{"text":"{\"items\": []}","type":"text"}],"structuredContent":{"items":[]}}}}
+{"direction":"client","message":{"id":6,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"query":"parts"},"name":"search_inventory"}}}
+{"direction":"server","message":{"id":6,"jsonrpc":"2.0","result":{"content":[{"text":"Invalid tool or arguments","type":"text"}],"isError":true}}}

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-fixture-diff"
+version = "0.2.0"
+description = "Record local MCP tools and detect contract and behavior regressions offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "speakershaha"}]
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+mcp-fixture-diff = "mcp_fixture_diff.cli:main"
+
+[tool.setuptools]
+packages = ["mcp_fixture_diff", "mcp_fixture_diff._assets.examples", "mcp_fixture_diff._assets.fixtures"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"" = "src"
+"mcp_fixture_diff._assets.examples" = "examples"
+"mcp_fixture_diff._assets.fixtures" = "fixtures"
+
+[tool.setuptools.package-data]
+"mcp_fixture_diff._assets.examples" = ["demo_servers/*.py", "calls/*.json", "rules/*.json"]
+"mcp_fixture_diff._assets.fixtures" = ["benchmark/*.json", "benchmark/*.jsonl", "benchmark/dev/*.jsonl", "benchmark/holdout/*.jsonl"]

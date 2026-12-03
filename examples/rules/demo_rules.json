@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "query_metrics": {
+      "tolerances": {
+        "/latency": {
+          "absolute": 1,
+          "relative": 0.01
+        }
+      },
+      "invariants": [
+        {
+          "path": "/unit",
+          "unit": "ms",
+          "when_arguments": {
+            "metric": "latency"
+          }
+        },
+        {
+          "path": "/latency",
+          "min": 100,
+          "max": 400,
+          "when_arguments": {
+            "metric": "latency"
+          }
+        }
+      ]
+    },
+    "search_inventory": {
+      "invariants": [
+        {
+          "path": "/items",
+          "min_length": 2,
+          "sorted": "ascending"
+        }
+      ]
+    }
+  }
+}

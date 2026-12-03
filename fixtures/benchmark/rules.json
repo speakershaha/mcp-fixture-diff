@@ -1,0 +1,21 @@
+{
+  "tools": {
+    "metrics": {
+      "invariants": [
+        {
+          "path": "/latency",
+          "min": 100,
+          "max": 500,
+          "when_arguments": {
+            "kind": "latency"
+          }
+        }
+      ],
+      "tolerances": {
+        "/latency": {
+          "relative": 0.02
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{"format":1,"source":"benchmark-synthetic","protocolVersion":"2025-11-25"}
+{"direction":"client","message":{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"benchmark","version":"1"}}}}
+{"direction":"server","message":{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"fixture-bench","version":"1"}}}}
+{"direction":"client","message":{"jsonrpc":"2.0","method":"notifications/initialized"}}
+{"direction":"client","message":{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}}
+{"direction":"server","message":{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"metrics","inputSchema":{"type":"object","properties":{"kind":{"type":"string","enum":["latency","load"]},"limit":{"type":"integer","minimum":1},"tag":{"type":"string"},"window":{"type":"object"}},"required":["kind"],"additionalProperties":true},"outputSchema":{"type":"object","properties":{"latency":{"type":"number"},"items":{"type":"array"}}}}],"nextCursor":"next"}}}
+{"direction":"client","message":{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{"cursor":"next"}}}
+{"direction":"server","message":{"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"inventory","inputSchema":{"type":"object","properties":{"query":{"type":"string"}}}}]}}}
+{"direction":"client","message":{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"metrics","arguments":{"kind":"latency"}}}}
+{"direction":"server","message":{"jsonrpc":"2.0","id":4,"result":{"structuredContent":{"latency":250,"unit":"ms","items":["a","b","c"],"request_id":"first","duration_ms":12,"timestamp":"first"},"content":[]}}}
+{"direction":"client","message":{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"metrics","arguments":{"kind":"invalid"}}}}
+{"direction":"server","message":{"jsonrpc":"2.0","id":5,"result":{"content":[{"type":"text","text":"[]"}]}}}
